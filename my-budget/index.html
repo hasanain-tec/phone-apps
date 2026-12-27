@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My Budget</title>
+<meta name="theme-color" content="#0a5cff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+// Opened from the installed app: go straight to the page on claude.ai.
+if(/[?&]app(&|=|$)/.test(location.search)||matchMedia('(display-mode: standalone)').matches)location.replace('https://claude.ai/artifact/FGbTRujk2CjDNL4CxPQqaN');
+</script>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%}body{margin:0;display:grid;place-items:center;padding:24px 16px;background:#0a5cff;color:#fff;font:17px/1.5 system-ui,sans-serif;text-align:center}main{max-width:340px}img{display:block;margin:0 auto 18px;border-radius:26%;outline:1px solid #5c93ff}h1{margin:0 0 6px;font-size:32px}p{margin:0 0 18px;color:#e3ecff}button{min-height:52px;padding:0 28px;border-radius:12px;border:0;background:#ffb400;color:#0b0c0f;font:700 17px system-ui,sans-serif;margin-bottom:18px}button[hidden]{display:none}</style>
+</head><body><main><img src="icon-512.png" width="132" height="132" alt=""><h1>My Budget</h1><p id="msg">Install it as an app on this phone.</p><button id="go" hidden>Install My Budget</button><p id="how">No button? In Chrome, tap the three dots, then Add to Home screen, then Install.</p></main>
+<script>{
+const b=document.getElementById('go'),m=document.getElementById('msg'),h=document.getElementById('how');let ev=null;
+const done=()=>{m.textContent='Installed. Open My Budget from your home screen.';b.hidden=true;h.hidden=true};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;ev.prompt();const r=await ev.userChoice;ev=null;b.hidden=true;if(r.outcome==='accepted')done()});
+addEventListener('appinstalled',done);
+}</script></body></html>
